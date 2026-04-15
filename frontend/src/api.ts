@@ -63,6 +63,25 @@ export interface Stats {
   customers: number;
   communications: number;
   downloads: number;
+  /** Present when API supports `ClubResearch` stats. */
+  club_research?: number;
+}
+
+export interface ClubResearch {
+  id: number;
+  country_code: string;
+  university_name: string;
+  university_official_url: string | null;
+  club_name: string;
+  club_website: string;
+  leader_names: string;
+  leader_roles: string | null;
+  contact_email: string | null;
+  linkedin_url: string | null;
+  source_urls: string;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
 }
 
 export const api = {
@@ -160,4 +179,5 @@ export const api = {
       }[];
       memory_plaintext: string;
     }>(fetch(`${base}/customers/${customerId}/memory`)),
+  clubResearch: () => j<ClubResearch[]>(fetch(`${base}/club-research`)),
 };

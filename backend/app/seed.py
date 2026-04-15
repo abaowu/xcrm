@@ -8,6 +8,7 @@ from sqlmodel import Session, SQLModel, delete, select
 
 from .database import engine, init_db
 from .models import (
+    ClubResearch,
     Communication,
     CommunicationChannel,
     CommunicationOutcome,
@@ -34,6 +35,7 @@ def seed(*, force: bool, customers: int, seed_value: int) -> dict[str, int]:
         if force:
             session.exec(delete(Communication))
             session.exec(delete(DownloadEvent))
+            session.exec(delete(ClubResearch))
             session.exec(delete(Customer))
             session.commit()
 
@@ -160,6 +162,7 @@ def clear_all() -> None:
     with Session(engine) as session:
         session.exec(delete(Communication))
         session.exec(delete(DownloadEvent))
+        session.exec(delete(ClubResearch))
         session.exec(delete(Customer))
         session.commit()
 

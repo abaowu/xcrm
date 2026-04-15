@@ -1,4 +1,4 @@
-.PHONY: help backend-setup backend-dev frontend-setup frontend-dev dev seed seed-force demo-seed db-clear clean
+.PHONY: help backend-setup backend-dev frontend-setup frontend-dev dev seed seed-force demo-seed import-demo-school-clubs db-clear clean
 
 PY ?= python3
 BACKEND_PORT ?= 8000
@@ -14,6 +14,7 @@ help:
 	@printf "  make seed            Seed test data (skips if data exists)\n"
 	@printf "  make seed-force      Seed test data (clears tables first)\n"
 	@printf "  make demo-seed       Clear + seed 10 demo customers\n"
+	@printf "  make import-demo-school-clubs  Upsert 10 US school club intel rows\n"
 	@printf "  make db-clear        Clear all CRM tables (no seeding)\n"
 	@printf "  make clean           Remove venv, node_modules, build outputs\n\n"
 
@@ -54,6 +55,11 @@ demo-seed:
 	@cd backend && \
 	. .venv/bin/activate && \
 	python -m app.seed --force --customers 10 --seed 2026
+
+import-demo-school-clubs:
+	@cd backend && \
+	. .venv/bin/activate && \
+	python -m app.import_us_demo_school_clubs
 
 db-clear:
 	@cd backend && \

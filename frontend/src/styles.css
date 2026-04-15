@@ -80,6 +80,12 @@ a:hover {
   gap: 12px;
 }
 
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
 .stat .num {
   font-size: 28px;
   font-weight: 700;
@@ -192,6 +198,16 @@ th {
 
 @media (max-width: 860px) {
   .grid3 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid4 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .grid4 {
     grid-template-columns: 1fr;
   }
 }

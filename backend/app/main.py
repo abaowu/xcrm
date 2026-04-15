@@ -8,6 +8,7 @@ from sqlmodel import Session, or_, select
 
 from .database import engine, get_session, init_db
 from .models import (
+    ClubResearch,
     Communication,
     Customer,
     CustomerStatus,
@@ -53,7 +54,19 @@ def stats(session: SessionDep):
     customers = session.exec(select(func.count(Customer.id))).one()
     comms = session.exec(select(func.count(Communication.id))).one()
     downloads = session.exec(select(func.count(DownloadEvent.id))).one()
-    return {"customers": customers, "communications": comms, "downloads": downloads}
+    club_intel = session.exec(select(func.count(ClubResearch.id))).one()
+    return {
+        "customers": customers,
+        "communications": comms,
+        "downloads": downloads,
+        "club_research": club_intel,
+    }
+
+
+@app.get("/api/club-research", response_model=list[ClubResearch])
+def list_club_research(session: SessionDep):
+    stmt = select(ClubResearch).order_by(ClubResearch.university_name.asc())
+    return session.exec(stmt).all()
 
 
 @app.get("/api/customers")

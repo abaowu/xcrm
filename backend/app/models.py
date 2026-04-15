@@ -88,3 +88,28 @@ class DownloadEvent(SQLModel, table=True):
     occurred_at: datetime = Field(default_factory=datetime.utcnow)
 
     customer: Optional[Customer] = Relationship(back_populates="downloads")
+
+
+class ClubResearch(SQLModel, table=True):
+    """Structured outreach intel for university entrepreneurship/tech clubs."""
+
+    id: Optional[int] = Field(default=None, primary_key=True)
+
+    country_code: str = Field(index=True)
+    university_name: str = Field(index=True)
+    university_official_url: Optional[str] = Field(default=None, sa_column=Column(Text))
+
+    club_name: str = Field(index=True)
+    club_website: str = Field(sa_column=Column(Text))
+
+    leader_names: str = Field(sa_column=Column(Text))
+    leader_roles: Optional[str] = Field(default=None, sa_column=Column(Text))
+
+    contact_email: Optional[str] = Field(default=None, sa_column=Column(Text))
+    linkedin_url: Optional[str] = Field(default=None, sa_column=Column(Text))
+
+    source_urls: str = Field(sa_column=Column(Text))
+    notes: Optional[str] = Field(default=None, sa_column=Column(Text))
+
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=datetime.utcnow)

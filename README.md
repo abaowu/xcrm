@@ -17,6 +17,7 @@
 make backend-setup
 make frontend-setup
 make seed-force
+make import-demo-school-clubs
 make dev
 ```
 
@@ -29,6 +30,8 @@ make frontend-dev
 
 浏览器打开 `http://localhost:5173`。Vite 已将 `/api` 代理到 `http://127.0.0.1:8000`。
 
+前端「Club intel」页面：`http://localhost:5173/club-intel`（调用 `GET /api/club-research`，支持页面内关键词筛选）。
+
 ## API 摘要
 
 - `GET /api/customers`：列表，支持 `q`、`status`
@@ -39,6 +42,7 @@ make frontend-dev
 - `GET/POST /api/customers/{id}/downloads`：下载跟踪
 - `PATCH/DELETE /api/downloads/{id}`
 - `GET /api/customers/{id}/memory`：合并资料与沟通概述的纯文本，供 AI 使用
+- `GET /api/club-research`：学校/社团 outreach 结构化情报（`ClubResearch` 表）
 
 ## 数据模型（概念）
 

@@ -31,7 +31,7 @@ export default function Dashboard() {
         </div>
       </div>
       {err ? <div className="err">{err}</div> : null}
-      <div className="grid3">
+      <div className="grid4">
         <div className="card stat">
           <div className="num">{stats?.customers ?? "—"}</div>
           <div className="lbl">Customers</div>
@@ -43,6 +43,10 @@ export default function Dashboard() {
         <div className="card stat">
           <div className="num">{stats?.downloads ?? "—"}</div>
           <div className="lbl">Downloads</div>
+        </div>
+        <div className="card stat">
+          <div className="num">{stats?.club_research ?? "—"}</div>
+          <div className="lbl">Club intel</div>
         </div>
       </div>
       <div className="card row">
